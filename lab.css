@@ -1,0 +1,37 @@
+body {
+  font-family: system-ui, sans-serif;
+  margin: 0;
+  padding: 1rem;
+  background: #f3f4f6;
+}
+
+.list {
+  max-width: 28rem;
+}
+
+.item {
+  padding: 0.75rem;
+  margin: 0.5rem 0;
+  background: #fff;
+  border: 1px solid #ccc;
+}
+
+.sentinel {
+  height: 2px;
+  background: #888;
+}
+
+.lazy img {
+  max-width: 100%;
+  min-height: 120px;
+  background: #ddd;
+}
+
+#resize-box {
+  resize: both;
+  overflow: auto;
+  width: 200px;
+  height: 120px;
+  border: 2px solid #334;
+  padding: 0.5rem;
+}
