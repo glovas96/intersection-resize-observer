@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <title>infinite</title>
+    <link rel="stylesheet" href="lab.css" />
+  </head>
+  <body>
+    <p><a href="hub.html">hub</a></p>
+    <div class="list" id="list"></div>
+    <div class="sentinel" id="sentinel" aria-hidden="true"></div>
+    <p id="status">items: 0</p>
+    <script>
+      const list = document.getElementById('list');
+      const status = document.getElementById('status');
+      let count = 0;
+      let loading = false;
+
+      function addBatch(n) {
+        for (let i = 0; i < n; i += 1) {
+          count += 1;
+          const el = document.createElement('div');
+          el.className = 'item';
+          el.textContent = `row #${count}`;
+          list.appendChild(el);
+        }
+        status.textContent = `items: ${count}`;
+      }
+
+      addBatch(12);
+
+      const io = new IntersectionObserver(
+        (entries) => {
+          const hit = entries.some((e) => e.isIntersecting);
+          if (!hit || loading) return;
+          loading = true;
+          setTimeout(() => {
+            addBatch(8);
+            loading = false;
+          }, 400);
+        },
+        { rootMargin: '80px' }
+      );
+
+      io.observe(document.getElementById('sentinel'));
+    </script>
+  </body>
+</html>
