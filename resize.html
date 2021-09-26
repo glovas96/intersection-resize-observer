@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <title>resize</title>
+    <link rel="stylesheet" href="lab.css" />
+  </head>
+  <body>
+    <p><a href="hub.html">hub</a></p>
+    <p>Тяни угол блока — размер в <code>#readout</code>.</p>
+    <div id="resize-box">resize me</div>
+    <pre id="readout"></pre>
+    <script>
+      const box = document.getElementById('resize-box');
+      const readout = document.getElementById('readout');
+      const ro = new ResizeObserver((entries) => {
+        const cr = entries[0].contentRect;
+        readout.textContent = `${Math.round(cr.width)} × ${Math.round(cr.height)}`;
+      });
+      ro.observe(box);
+    </script>
+  </body>
+</html>

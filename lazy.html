@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <title>lazy</title>
+    <link rel="stylesheet" href="lab.css" />
+  </head>
+  <body>
+    <p><a href="hub.html">hub</a></p>
+    <p>Скролль вниз — картинка подтянет src один раз.</p>
+    <div style="height: 120vh"></div>
+    <figure class="lazy">
+      <img
+        id="pic"
+        alt="placeholder"
+        data-src="placeholder.svg"
+        width="480"
+        height="200"
+      />
+      <figcaption id="cap">waiting…</figcaption>
+    </figure>
+    <script>
+      const img = document.getElementById('pic');
+      const cap = document.getElementById('cap');
+
+      const io = new IntersectionObserver(
+        (entries, observer) => {
+          entries.forEach((e) => {
+            if (!e.isIntersecting) return;
+            img.src = img.dataset.src;
+            cap.textContent = 'loaded';
+            observer.unobserve(img);
+          });
+        },
+        { threshold: 0.2 }
+      );
+
+      io.observe(img);
+    </script>
+  </body>
+</html>
